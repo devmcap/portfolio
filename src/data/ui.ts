@@ -24,4 +24,5 @@ export const ui = {
   // "EN"/"ES" so voice-control users can say what they see.
   switchLanguage: { en: 'View in English (EN)', es: 'Ver en español (ES)' },
   liveDemo: { en: 'Live demo ↗', es: 'Ver demo ↗' },
+  skipToContent: { en: 'Skip to content', es: 'Saltar al contenido' },
 } satisfies Record<string, Localized<string>>

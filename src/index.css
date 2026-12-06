@@ -34,3 +34,48 @@ body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
+
+/* Keyboard focus: one visible ring everywhere, never on mouse clicks.
+   Components can still refine it with their own :focus-visible rule. */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:not([tabindex='-1']):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Text links underline on hover/focus. Zero specificity (:where), so any
+   component that styles its own links wins without a fight. */
+:where(a) {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+:where(a:hover, a:focus-visible) {
+  text-decoration-line: underline;
+}
+
+/* The target of the skip link: focused by the jump, but no ring on the whole page. */
+main:focus {
+  outline: none;
+}
+
+/* "Skip to content": off-screen until a keyboard user tabs onto it. */
+.skip-link {
+  position: fixed;
+  top: var(--space-s);
+  left: var(--space-s);
+  z-index: 1000;
+  padding: 0.5rem 1rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  border: 1px solid var(--color-accent);
+  transform: translateY(calc(-100% - 2 * var(--space-s)));
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
