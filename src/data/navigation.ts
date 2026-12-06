@@ -9,3 +9,6 @@ export const navLinks: readonly NavLink[] = [
   { id: 'projects', label: 'projects' },
   { id: 'contact', label: 'contact' },
 ]
+
+/** Section ids in page order, for the active-section indicator. */
+export const navSectionIds: readonly string[] = navLinks.map((link) => link.id)

@@ -10,7 +10,7 @@
   font-size: 0.8rem;
   background: color-mix(in srgb, var(--color-bg) 80%, transparent);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .brand {
@@ -18,6 +18,7 @@
   color: var(--color-text);
   text-decoration: none;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .links {
@@ -36,6 +37,31 @@
 .link:hover,
 .link:focus-visible {
   color: var(--color-accent);
+}
+
+/* Section currently in view: accent colour plus an underline under the label,
+   so it doesn't rely on colour alone. */
+.link[aria-current] {
+  color: var(--color-accent);
+}
+
+.label {
+  text-decoration: underline transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  transition: text-decoration-color 0.2s;
+}
+
+.link[aria-current] .label {
+  text-decoration-color: currentColor;
+}
+
+.brand:focus-visible,
+.link:focus-visible,
+.menuButton:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 .index {
@@ -85,6 +111,11 @@
 
   .controls {
     margin-left: 0;
+  }
+
+  /* Inside the panel an outside outline would touch its edges. */
+  .link:focus-visible {
+    outline-offset: -2px;
   }
 
   .menuButton {
@@ -140,7 +171,20 @@
   }
 }
 
+/* Narrow phones (~360px): tighter gaps so name + toggles + menu fit on one line. */
+@media (max-width: 380px) {
+  .nav {
+    gap: var(--space-s);
+    padding-inline: 1rem;
+  }
+
+  .controls {
+    gap: 0.25rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .label,
   .menu,
   .nav[data-open] .menu {
     transition: none;
