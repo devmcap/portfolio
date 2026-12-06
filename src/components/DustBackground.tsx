@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { atIntensity, backgroundIntensity, CALM_DUST } from '../animations/backgroundIntensity'
 import { createMotes, easeGust, moteCount, moteVelocity, stepMotes, targetGust, wrap, type Mote } from '../animations/dust'
 import styles from './DustBackground.module.css'
 
@@ -6,6 +7,11 @@ import styles from './DustBackground.module.css'
 const STREAK_SECONDS = 0.02
 /** How much scrolling drags the near motes up or down (parallax). */
 const SCROLL_PARALLAX = 0.35
+
+/** Dust strength at the current scroll: full over the Hero, calmer while reading. */
+function dustAlpha(viewportHeight: number): number {
+  return atIntensity(CALM_DUST, backgroundIntensity(window.scrollY, viewportHeight))
+}
 
 function readDustColor(): string {
   return getComputedStyle(document.documentElement).getPropertyValue('--color-dust').trim()
@@ -30,14 +36,16 @@ export function DustBackground() {
     let motes: Mote[] = []
     let color = readDustColor()
     let gust = 0
+    let alpha = 1
 
     const draw = (t: number) => {
+      alpha = dustAlpha(height)
       ctx.clearRect(0, 0, width, height)
       ctx.strokeStyle = color
       ctx.lineCap = 'round'
       for (const mote of motes) {
         const v = moteVelocity(mote, gust, t)
-        ctx.globalAlpha = 0.15 + 0.45 * mote.depth
+        ctx.globalAlpha = (0.15 + 0.45 * mote.depth) * alpha
         ctx.lineWidth = 1 + 2.5 * mote.depth
         ctx.beginPath()
         ctx.moveTo(mote.x, mote.y)
@@ -66,9 +74,15 @@ export function DustBackground() {
     })
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
 
-    // Reduced motion: a still layer of dust, redrawn only on resize or theme change.
+    // Reduced motion: a still layer of dust, redrawn only on resize, theme change,
+    // or when scrolling changes how strong it should be.
     if (reduceMotion) {
+      const onScroll = () => {
+        if (Math.abs(dustAlpha(height) - alpha) > 0.02) draw(0)
+      }
+      window.addEventListener('scroll', onScroll, { passive: true })
       return () => {
+        window.removeEventListener('scroll', onScroll)
         window.removeEventListener('resize', resize)
         themeObserver.disconnect()
       }

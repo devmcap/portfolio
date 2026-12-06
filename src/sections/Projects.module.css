@@ -9,20 +9,23 @@
   margin-bottom: var(--space-m);
 }
 
+/* One project. Stacked by default; image and text side by side on wide screens. */
 .card {
+  position: relative;
+  display: grid;
+  gap: var(--space-m);
   border-top: 1px solid var(--color-line);
-  padding: var(--space-m) 0;
+  padding: var(--space-m) 0 var(--space-l);
 }
 
-.card h3 {
-  font-size: 2rem;
-  font-weight: 500;
-  margin: var(--space-s) 0;
+.image {
+  transition: border-color 0.2s;
 }
 
-.card p {
-  color: var(--color-muted);
-  max-width: 50ch;
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .year {
@@ -31,33 +34,127 @@
   color: var(--color-accent);
 }
 
-.stack {
-  margin-top: var(--space-s);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+.title {
+  font-size: 2rem;
+  font-weight: 500;
+  margin: var(--space-s) 0;
 }
 
-.link {
-  display: inline-block;
-  margin-top: var(--space-m);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+.titleLink {
   color: var(--color-text);
   text-decoration: none;
   transition: color 0.2s;
 }
 
-.link:hover,
-.link:focus-visible {
+/* Stretched link: covers the whole card, so a click anywhere opens the repo. */
+.titleLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.titleLink:focus-visible {
+  outline: none;
+}
+
+.titleLink:focus-visible::after {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.description {
+  color: var(--color-text);
+  line-height: 1.6;
+  max-width: 55ch;
+}
+
+.stack {
+  margin-top: var(--space-s);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s) var(--space-m);
+  margin-top: var(--space-m);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.repoHint {
+  color: var(--color-text);
+  transition: color 0.2s;
+}
+
+/* Sits above the stretched link so it can be clicked on its own. */
+.demo {
+  position: relative;
+  z-index: 1;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.card:hover .titleLink,
+.card:hover .repoHint,
+.card:has(.titleLink:focus-visible) .repoHint,
+.demo:hover,
+.demo:focus-visible {
   color: var(--color-accent);
 }
 
+.card:hover .image {
+  border-color: var(--color-accent);
+}
+
+@media (min-width: 900px) {
+  .withImage {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--space-m);
+    align-items: start;
+  }
+
+  .withImage .text {
+    padding-top: 0;
+  }
+}
+
+/* The bottom padding separates projects; the last one only needs a little before the next build. */
+.card:last-of-type {
+  padding-bottom: var(--space-m);
+}
+
+/* The next build is a teaser, not a project: smaller and quieter until you reach for it. */
 .next {
   margin-top: var(--space-m);
+}
+
+/* On the child: the reveal animation writes an inline opacity on .next itself. */
+.next > * {
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.next:hover > *,
+.next:focus-within > * {
+  opacity: 1;
 }
 
 @media (max-width: 600px) {
   .projects {
     padding: var(--space-l) var(--space-s);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .titleLink,
+  .repoHint,
+  .demo,
+  .next > * {
+    transition: none;
   }
 }

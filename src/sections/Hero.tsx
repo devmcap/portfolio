@@ -10,6 +10,12 @@ import styles from './Hero.module.css'
 // three.js is heavy: load the cloud in its own chunk, after the page.
 const HeroCloud = lazy(() => import('../components/HeroCloud'))
 
+/** Terminal-style shortcuts, in English like the nav links. */
+const shortcuts = [
+  { id: 'projects', label: 'projects' },
+  { id: 'contact', label: 'contact' },
+] as const
+
 /**
  * Pinned intro: the section sticks to the screen while scrolling and a
  * timeline follows the scrollbar ("scrub"): the cloud breaks and the name
@@ -71,11 +77,17 @@ export function Hero() {
       <div data-hero-content className={styles.content}>
         <p className={`${typography.label} ${styles.role}`}>{profile.role}</p>
         <h1 className={styles.title}>{profile.name}</h1>
-        <p className={styles.tagline}>
-          {profile.tagline[lang].map((line) => (
-            <span key={line}>{line}</span>
+        <p className={styles.tagline}>{profile.tagline[lang]}</p>
+        <ul className={styles.shortcuts}>
+          {shortcuts.map((link) => (
+            <li key={link.id}>
+              <a href={`#${link.id}`} className={styles.shortcut}>
+                <span aria-hidden="true">→ </span>
+                {link.label}
+              </a>
+            </li>
           ))}
-        </p>
+        </ul>
       </div>
       {showCloud && (
         <Suspense fallback={null}>

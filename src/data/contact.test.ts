@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { contactLinks, displayUrl } from './contact'
+import { contactCta, contactLinks, displayUrl } from './contact'
 
 describe('displayUrl', () => {
   it('strips protocol, www and trailing slash', () => {
@@ -14,5 +14,12 @@ describe('displayUrl', () => {
 describe('contact links', () => {
   it('link over https', () => {
     expect(contactLinks.every((l) => l.href.startsWith('https://'))).toBe(true)
+  })
+})
+
+describe('contact call to action', () => {
+  it('points to the same LinkedIn profile as the link list', () => {
+    const linkedIn = contactLinks.find((l) => l.label === 'LinkedIn')
+    expect(contactCta.href).toBe(linkedIn?.href)
   })
 })

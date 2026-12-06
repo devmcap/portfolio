@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { atIntensity, backgroundIntensity, CALM_METEORS } from '../animations/backgroundIntensity'
 import { MAX_METEORS, shouldSpawn, spawnMeteor, stepMeteors, tailOf, type Meteor } from '../animations/meteors'
 import styles from './Meteors.module.css'
 
@@ -15,7 +16,8 @@ function readColors(): MeteorColors {
 /**
  * Meteors that now and then streak across the sky, behind the content but
  * above the dust. The motion lives in animations/meteors.ts; this component
- * only draws it. Reduced motion: no meteors at all.
+ * only draws it. They come often over the Hero and rarely once you are
+ * reading (see backgroundIntensity). Reduced motion: no meteors at all.
  */
 export function Meteors() {
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -78,7 +80,9 @@ export function Meteors() {
       const dt = Math.min(1 / 30, (now - last) / 1000)
       last = now
 
-      if (meteors.length < MAX_METEORS && shouldSpawn(dt)) meteors.push(spawnMeteor(width, height))
+      // Scaling dt scales the spawn chance: fewer meteors while reading.
+      const rate = atIntensity(CALM_METEORS, backgroundIntensity(window.scrollY, height))
+      if (meteors.length < MAX_METEORS && shouldSpawn(dt * rate)) meteors.push(spawnMeteor(width, height))
       meteors = stepMeteors(meteors, dt, width, height)
 
       ctx.clearRect(0, 0, width, height)

@@ -4,15 +4,16 @@ export interface Profile {
   name: string
   handle: string
   role: string
-  tagline: Localized<readonly string[]>
+  /** One line under the name: what I do and what sets it apart. */
+  tagline: Localized<string>
 }
 
 export const profile: Profile = {
   name: 'Miguel Molina',
   handle: 'devmcap',
-  role: 'Developer', // kept in English in both languages
+  role: 'Backend Developer · Python', // kept in English in both languages
   tagline: {
-    en: ['Building things that work.', 'Then making them better.'],
-    es: ['Construyo cosas que funcionan.', 'Después, las mejoro.'],
+    en: 'I build backend systems in Python and work with AI agents across the full stack.',
+    es: 'Construyo sistemas backend en Python y trabajo con agentes de IA en todo el stack.',
   },
 }
