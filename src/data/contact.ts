@@ -15,6 +15,17 @@ export const contactLinks: readonly ContactLink[] = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mmlcap' },
 ]
 
+/** The one thing to do after reading the headline. Reuses the LinkedIn link above. */
+export const contactCta: { label: Localized<string>; href: string } = {
+  label: { en: 'Message me on LinkedIn', es: 'Escríbeme por LinkedIn' },
+  href: 'https://www.linkedin.com/in/mmlcap',
+}
+
+export const contactAvailability: Localized<string> = {
+  en: 'Open to backend roles and freelance projects.',
+  es: 'Disponible para puestos de backend y proyectos freelance.',
+}
+
 /** "https://www.github.com/user/" → "github.com/user" */
 export function displayUrl(href: string): string {
   return href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
