@@ -8,8 +8,6 @@
 }
 
 .content {
-  position: relative;
-  z-index: 2; /* above the cloud: readable from the first frame */
   width: 100%;
   max-width: 60rem;
   margin: 0 auto;

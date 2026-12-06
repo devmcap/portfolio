@@ -62,9 +62,7 @@ On load, a cloud covers the Hero content; scrolling splits it and reveals the He
 Decisions:
 - **It must be a real 3D cloud** with volume and its own cloud shape, not a flat 2D
   shape and not a full-screen haze.
-- ~~Covers the role, the name and the tagline.~~ Changed: the content now sits above
-  the cloud and the cloud opens part of the way on load (see "Hero clarity" below).
-  Mostly opaque, with a little transparency
+- Covers the role, the name and the tagline. Mostly opaque, with a little transparency
   so you can tell something is behind it.
 - Drifts on its own while idle.
 - Clears by **splitting sideways**, as if the name were coming out of it.
@@ -155,17 +153,15 @@ The puffs swirl as if something at the centre made them orbit, and each spins on
 Tried and discarded: every puff on its own ellipse with inner ones faster (they bunched up
 in the middle and the cloud turned tall).
 
-## Hero clarity
+## Hero copy
 
-Visitors must know who I am and what I do within 5 seconds, without scrolling.
 - Role "Backend Developer · Python", plus one line on what sets the work apart
   (backend systems in Python, AI agents across the full stack), with the blinking cursor.
-- The content sits above the cloud (z-index) and is visible from the first frame.
-- On load a timed tween opens the cloud to `INTRO_BREAK` (0.4); the scroll scrub
-  carries on from there to 1 (`combinedBreak` in `src/animations/heroScroll.ts`, tested).
-  Two sources write one `progress`, so the scroll never jumps back while the intro plays.
-- Pin shortened from `+=200%` to `+=115%`. The logo's `NAME_LABEL` sits where the cloud is gone.
 - Understated `→ projects` / `→ contact` shortcuts, plain anchors like the nav.
+
+Tried and discarded: showing the name from the first frame (content above the cloud,
+cloud auto-opening to 0.4 on load, pin shortened to `+=115%`). The point of the intro is
+that the cloud hides who is behind it until you scroll, so it stays hidden.
 
 ## Leftovers
 
