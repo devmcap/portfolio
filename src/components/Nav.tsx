@@ -1,7 +1,8 @@
 import { useLenis } from 'lenis/react'
 import { useEffect, useId, useState, type MouseEvent } from 'react'
 import { nameScrollPosition } from '../animations/heroScroll'
-import { navLinks } from '../data/navigation'
+import { useActiveSection } from '../animations/useActiveSection'
+import { navLinks, navSectionIds } from '../data/navigation'
 import { profile } from '../data/profile'
 import { ui } from '../data/ui'
 import { useLanguage } from '../i18n/useLanguage'
@@ -19,6 +20,7 @@ export function Nav() {
   const menuId = useId()
   // undefined under reduced motion: there is no Lenis then.
   const lenis = useLenis()
+  const active = useActiveSection(navSectionIds)
 
   // Escape closes the menu, like any other popup.
   useEffect(() => {
@@ -44,15 +46,20 @@ export function Nav() {
   return (
     <header className={styles.nav} data-open={open || undefined}>
       <a href="#top" className={styles.brand} onClick={goToName}>
-        {profile.handle}
+        {profile.name}
       </a>
       <nav id={menuId} className={styles.menu} aria-label={ui.mainNav[lang]}>
         <ul className={styles.links}>
           {navLinks.map((link, i) => (
             <li key={link.id}>
-              <a href={`#${link.id}`} className={styles.link} onClick={() => setOpen(false)}>
+              <a
+                href={`#${link.id}`}
+                className={styles.link}
+                aria-current={link.id === active ? 'location' : undefined}
+                onClick={() => setOpen(false)}
+              >
                 <span className={styles.index}>{String(i + 1).padStart(2, '0')}</span>
-                {link.label}
+                <span className={styles.label}>{link.label}</span>
               </a>
             </li>
           ))}
