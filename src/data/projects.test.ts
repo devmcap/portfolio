@@ -11,7 +11,19 @@ describe('projects data', () => {
     expect(projects.every((p) => p.title.trim().length > 0)).toBe(true)
   })
 
-  it('links every repo over https', () => {
+  it('links every repo and demo over https', () => {
     expect(projects.every((p) => p.repo.startsWith('https://'))).toBe(true)
+    expect(projects.every((p) => p.demo === undefined || p.demo.startsWith('https://'))).toBe(true)
+  })
+
+  it('lists the habit tracker first', () => {
+    expect(projects[0]?.id).toBe('habit-tracker')
+  })
+
+  it.each(projects.filter((p) => p.image))('$id image points into public/projects/ with a real size', ({ image }) => {
+    if (!image) return
+    expect(image.src).toMatch(/^\/projects\/[\w-]+\.(webp|png)$/)
+    expect(image.width).toBeGreaterThan(0)
+    expect(image.height).toBeGreaterThan(0)
   })
 })

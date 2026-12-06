@@ -23,4 +23,5 @@ export const ui = {
   // Keyed by the language you switch TO, and written in it. Includes the visible
   // "EN"/"ES" so voice-control users can say what they see.
   switchLanguage: { en: 'View in English (EN)', es: 'Ver en español (ES)' },
+  liveDemo: { en: 'Live demo ↗', es: 'Ver demo ↗' },
 } satisfies Record<string, Localized<string>>
