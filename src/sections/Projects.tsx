@@ -18,14 +18,45 @@ export function Projects() {
         {ui.projectsTitle[lang]}
       </h2>
       {projects.map((project) => (
-        <article key={project.id} data-reveal className={styles.card}>
-          <span className={styles.year}>{project.year}</span>
-          <h3>{project.title}</h3>
-          <p>{project.description[lang]}</p>
-          <p className={styles.stack}>{project.stack.join(' · ')}</p>
-          <a href={project.repo} className={styles.link} target="_blank" rel="noreferrer">
-            {ui.viewRepo[lang]}
-          </a>
+        // The title link stretches over the whole card (see .titleLink::after),
+        // so the card is one click target with a single link for screen readers.
+        <article
+          key={project.id}
+          data-reveal
+          className={`${styles.card} ${project.image ? styles.withImage : ''}`}
+        >
+          {project.image && (
+            <img
+              className={styles.image}
+              src={project.image.src}
+              width={project.image.width}
+              height={project.image.height}
+              alt={project.image.alt[lang]}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+          <div className={styles.text}>
+            <span className={styles.year}>{project.year}</span>
+            <h3 className={styles.title}>
+              <a href={project.repo} className={styles.titleLink} target="_blank" rel="noreferrer">
+                {project.title}
+              </a>
+            </h3>
+            <p className={styles.description}>{project.description[lang]}</p>
+            <p className={styles.stack}>{project.stack.join(' · ')}</p>
+            <p className={styles.links}>
+              {/* Not a second link: the whole card already goes to the repo. */}
+              <span className={styles.repoHint} aria-hidden="true">
+                {ui.viewRepo[lang]}
+              </span>
+              {project.demo && (
+                <a href={project.demo} className={styles.demo} target="_blank" rel="noreferrer">
+                  {ui.liveDemo[lang]}
+                </a>
+              )}
+            </p>
+          </div>
         </article>
       ))}
       <div data-reveal className={styles.next}>
