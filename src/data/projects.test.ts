@@ -22,7 +22,7 @@ describe('projects data', () => {
 
   it.each(projects.filter((p) => p.image))('$id image points into public/projects/ with a real size', ({ image }) => {
     if (!image) return
-    expect(image.src).toMatch(/^\/projects\/[\w-]+\.(webp|png)$/)
+    expect(image.src).toMatch(/^\/projects\/[\w-]+\.(webp|png|jpg)$/)
     expect(image.width).toBeGreaterThan(0)
     expect(image.height).toBeGreaterThan(0)
   })

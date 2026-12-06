@@ -52,5 +52,14 @@ export const projects: readonly Project[] = [
     year: 2026,
     stack: ['React', 'TypeScript', 'GSAP', 'Lenis', 'React Three Fiber', 'Vite'],
     repo: 'https://github.com/devmcap/portfolio',
+    image: {
+      src: '/projects/devmcap-hero.jpg',
+      width: 1040,
+      height: 770,
+      alt: {
+        en: 'The Hero of this site: a green 3D gas cloud over a dark, dusty background, hiding the name until you scroll.',
+        es: 'El Hero de esta web: una nube de gas verde en 3D sobre un fondo oscuro con polvo, que oculta el nombre hasta que haces scroll.',
+      },
+    },
   },
 ]

@@ -127,9 +127,13 @@
   }
 }
 
+/* The bottom padding separates projects; the last one only needs a little before the next build. */
+.card:last-of-type {
+  padding-bottom: var(--space-m);
+}
+
 /* The next build is a teaser, not a project: smaller and quieter until you reach for it. */
 .next {
-  max-width: 34rem;
   margin-top: var(--space-m);
 }
 
