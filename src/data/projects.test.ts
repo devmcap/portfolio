@@ -26,4 +26,9 @@ describe('projects data', () => {
     expect(image.width).toBeGreaterThan(0)
     expect(image.height).toBeGreaterThan(0)
   })
+
+  it.each(projects.filter((p) => p.video))('$id video is an MP4 in public/projects/ with a poster image', ({ video, image }) => {
+    expect(video).toMatch(/^\/projects\/[\w-]+\.mp4$/)
+    expect(image).toBeDefined()
+  })
 })

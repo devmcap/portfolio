@@ -1,6 +1,7 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { useReveal } from '../animations/useReveal'
 import { NextBuild } from '../components/NextBuild'
+import { ProjectMedia } from '../components/ProjectMedia'
 import { projects } from '../data/projects'
 import { ui } from '../data/ui'
 import { useLanguage } from '../i18n/useLanguage'
@@ -11,6 +12,8 @@ export function Projects() {
   const { lang } = useLanguage()
   const root = useRef<HTMLElement>(null)
   useReveal(root)
+  // The card under the pointer or holding focus: its demo video plays.
+  const [activeId, setActiveId] = useState<string | null>(null)
 
   return (
     <section ref={root} id="projects" className={styles.projects}>
@@ -24,16 +27,18 @@ export function Projects() {
           key={project.id}
           data-reveal
           className={`${styles.card} ${project.image ? styles.withImage : ''}`}
+          onPointerEnter={() => setActiveId(project.id)}
+          onPointerLeave={() => setActiveId(null)}
+          onFocus={() => setActiveId(project.id)}
+          onBlur={() => setActiveId(null)}
         >
           {project.image && (
-            <img
+            <ProjectMedia
               className={styles.image}
-              src={project.image.src}
-              width={project.image.width}
-              height={project.image.height}
+              image={project.image}
+              video={project.video}
               alt={project.image.alt[lang]}
-              loading="lazy"
-              decoding="async"
+              active={activeId === project.id}
             />
           )}
           <div className={styles.text}>

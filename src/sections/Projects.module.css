@@ -19,11 +19,6 @@
 }
 
 .image {
-  display: block;
-  width: 100%;
-  height: auto; /* with width/height set, the browser reserves the box from their ratio */
-  border: 1px solid var(--color-line);
-  background: var(--color-surface);
   transition: border-color 0.2s;
 }
 

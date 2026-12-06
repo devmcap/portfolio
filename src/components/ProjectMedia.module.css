@@ -1,0 +1,29 @@
+/* Poster and video share one box: the video sits on top and fades in once it plays. */
+.media {
+  position: relative;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.poster,
+.video {
+  display: block;
+  width: 100%;
+  height: auto; /* with width/height set, the browser reserves the box from their ratio */
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+.media[data-playing] .video {
+  opacity: 1;
+}

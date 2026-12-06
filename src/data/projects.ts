@@ -17,6 +17,8 @@ export interface Project {
   stack: readonly string[]
   repo: string
   image?: ProjectImage
+  /** Short muted demo loop (MP4) under `public/`, played over the image on hover. */
+  video?: string
   /** Live URL, when there is one. */
   demo?: string
 }
@@ -33,14 +35,15 @@ export const projects: readonly Project[] = [
     stack: ['React', 'TypeScript', 'Vite', 'React Router', 'FastAPI', 'SQLAlchemy', 'Pydantic', 'pytest'],
     repo: 'https://github.com/devmcap/habit_tracker',
     image: {
-      src: '/projects/streaks-today.webp',
-      width: 2080,
-      height: 1680,
+      src: '/projects/streaks-poster.jpg',
+      width: 1024,
+      height: 840,
       alt: {
-        en: "Streaks' Today view: two habit cards with their streaks, a strip of the last seven days and the task list.",
-        es: 'La vista Hoy de Streaks: dos tarjetas de hábitos con su racha, una franja con los últimos siete días y la lista de tareas.',
+        en: "Streaks' Today view: today's progress, two habit cards with their streaks, the last seven days of activity and the task list.",
+        es: 'La vista Hoy de Streaks: el progreso del día, dos tarjetas de hábitos con su racha, la actividad de los últimos siete días y la lista de tareas.',
       },
     },
+    video: '/projects/streaks-demo.mp4',
   },
   {
     id: 'devmcap',
@@ -53,13 +56,14 @@ export const projects: readonly Project[] = [
     stack: ['React', 'TypeScript', 'GSAP', 'Lenis', 'React Three Fiber', 'Vite'],
     repo: 'https://github.com/devmcap/portfolio',
     image: {
-      src: '/projects/devmcap-hero.jpg',
-      width: 1040,
-      height: 770,
+      src: '/projects/devmcap-poster.jpg',
+      width: 1024,
+      height: 840,
       alt: {
         en: 'The Hero of this site: a green 3D gas cloud over a dark, dusty background, hiding the name until you scroll.',
         es: 'El Hero de esta web: una nube de gas verde en 3D sobre un fondo oscuro con polvo, que oculta el nombre hasta que haces scroll.',
       },
     },
+    video: '/projects/devmcap-demo.mp4',
   },
 ]

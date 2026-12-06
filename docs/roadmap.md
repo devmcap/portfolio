@@ -163,6 +163,21 @@ Tried and discarded: showing the name from the first frame (content above the cl
 cloud auto-opening to 0.4 on load, pin shortened to `+=115%`). The point of the intro is
 that the cloud hides who is behind it until you scroll, so it stays hidden.
 
+## Project demos on hover
+
+Each project card shows a poster and plays a short muted demo loop over it.
+- Poster = first frame of the video, so nothing jumps when it starts. MP4 (H.264) only:
+  plays everywhere and was smaller than VP9 for these clips (160 KB and 420 KB).
+- The video has no `src` until it first has to play (`preload="none"`): the page loads
+  no heavier than with images alone.
+- With a mouse it plays while the card is hovered or focused, and restarts from 0 next
+  time. On touch screens (no hover) it plays while 60% of the card is on screen.
+  Under reduced motion: poster only, never downloaded (`src/animations/projectPreview.ts`, tested).
+- Recorded from the running apps in a 1024×840 browser viewport; Streaks with its demo seed data.
+
+Discarded: a live iframe of each app (heavy, Streaks isn't deployed, unusable at card size)
+and swapping 2–3 screenshots on hover (much less alive).
+
 ## Leftovers
 
 Nothing pending.
