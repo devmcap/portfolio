@@ -14,7 +14,93 @@
   line-height: 1.1;
   letter-spacing: -0.03em;
   max-width: 20ch;
+  margin-bottom: var(--space-m);
+}
+
+/* Primary call to action: a large text link. A thin muted rule sits under the
+   text at rest; on hover/focus an accent rule draws over it left to right. */
+.cta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.ctaText {
+  padding-bottom: 0.2em;
+  background-image: linear-gradient(var(--color-accent), var(--color-accent)),
+    linear-gradient(var(--color-line), var(--color-line));
+  background-position:
+    0 100%,
+    0 100%;
+  background-repeat: no-repeat;
+  background-size:
+    0% 2px,
+    100% 2px;
+  transition: background-size 0.35s ease;
+}
+
+.ctaArrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  color: var(--color-accent);
+}
+
+.cta:hover .ctaText,
+.cta:focus-visible .ctaText {
+  background-size:
+    100% 2px,
+    100% 2px;
+}
+
+.cta:hover .ctaArrow,
+.cta:focus-visible .ctaArrow {
+  transform: translate(0.15em, -0.15em);
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 0.35em;
+}
+
+.availability {
+  margin-top: var(--space-s);
   margin-bottom: var(--space-l);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* Secondary links in the spec list: underline on hover/focus, not colour alone. */
+.link {
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+.link:hover,
+.link:focus-visible {
+  text-decoration-line: underline;
+}
+
+.link:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 0.25em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctaText,
+  .ctaArrow {
+    transition: none;
+  }
 }
 
 @media (max-width: 600px) {
