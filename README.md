@@ -1,4 +1,4 @@
-# devmcap
+# miguelmbuilds
 
 Personal portfolio of Miguel Molina, built as a scroll-driven narrative.
 

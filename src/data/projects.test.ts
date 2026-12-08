@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { profile } from './profile'
 import { projects } from './projects'
 
 describe('projects data', () => {
@@ -14,6 +15,13 @@ describe('projects data', () => {
   it('links every repo and demo over https', () => {
     expect(projects.every((p) => p.repo.startsWith('https://'))).toBe(true)
     expect(projects.every((p) => p.demo === undefined || p.demo.startsWith('https://'))).toBe(true)
+  })
+
+  // A retired GitHub username can be claimed by someone else, so repo links
+  // must use the current handle instead of relying on GitHub's redirect.
+  it('links GitHub repos under the current handle', () => {
+    const gitHubRepos = projects.map((p) => p.repo).filter((url) => url.startsWith('https://github.com/'))
+    expect(gitHubRepos.every((url) => url.startsWith(`https://github.com/${profile.handle}/`))).toBe(true)
   })
 
   it('lists the habit tracker first', () => {

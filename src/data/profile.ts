@@ -10,7 +10,7 @@ export interface Profile {
 
 export const profile: Profile = {
   name: 'Miguel Molina',
-  handle: 'devmcap',
+  handle: 'miguelmbuilds',
   role: 'Backend Developer · Python', // kept in English in both languages
   tagline: {
     en: 'I build backend systems in Python and work with AI agents across the full stack.',

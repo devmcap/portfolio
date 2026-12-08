@@ -33,7 +33,7 @@ export const projects: readonly Project[] = [
     },
     year: 2026,
     stack: ['React', 'TypeScript', 'Vite', 'React Router', 'FastAPI', 'SQLAlchemy', 'Pydantic', 'pytest'],
-    repo: 'https://github.com/devmcap/habit_tracker',
+    repo: 'https://github.com/miguelmbuilds/habit_tracker',
     image: {
       src: '/projects/streaks-poster.jpg',
       width: 1024,
@@ -46,17 +46,17 @@ export const projects: readonly Project[] = [
     video: '/projects/streaks-demo.mp4',
   },
   {
-    id: 'devmcap',
-    title: 'devmcap',
+    id: 'miguelmbuilds',
+    title: 'miguelmbuilds',
     description: {
       en: 'This portfolio, built from scratch. A 3D cloud (React Three Fiber) that splits as you scroll, with small hand-written physics; dust and meteors drawn on Canvas 2D; light/dark theme and English/Spanish, all respecting reduced motion.',
       es: 'Este portfolio, hecho desde cero. Una nube 3D (React Three Fiber) que se abre al hacer scroll, con una pequeña física escrita a mano; polvo y meteoritos dibujados en Canvas 2D; tema claro/oscuro e inglés/español, todo respetando el movimiento reducido.',
     },
     year: 2026,
     stack: ['React', 'TypeScript', 'GSAP', 'Lenis', 'React Three Fiber', 'Vite'],
-    repo: 'https://github.com/devmcap/portfolio',
+    repo: 'https://github.com/miguelmbuilds/portfolio',
     image: {
-      src: '/projects/devmcap-poster.jpg',
+      src: '/projects/miguelmbuilds-poster.jpg',
       width: 1024,
       height: 840,
       alt: {
@@ -64,6 +64,6 @@ export const projects: readonly Project[] = [
         es: 'El Hero de esta web: una nube de gas verde en 3D sobre un fondo oscuro con polvo, que oculta el nombre hasta que haces scroll.',
       },
     },
-    video: '/projects/devmcap-demo.mp4',
+    video: '/projects/miguelmbuilds-demo.mp4',
   },
 ]
